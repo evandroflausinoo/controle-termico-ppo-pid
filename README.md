@@ -1,6 +1,15 @@
 # Controle de temperatura com PPO e PID em hardware real
 
+[![testes](https://github.com/evandroflausinoo/controle-termico-ppo-pid/actions/workflows/testes.yml/badge.svg)](https://github.com/evandroflausinoo/controle-termico-ppo-pid/actions/workflows/testes.yml)
+
 Um agente de aprendizado por reforço (PPO) e um PID controlam a mesma bancada de termociclador PCR, com atraso e perda de pacotes emulados entre o controlador e o atuador. O projeto pergunta quando o PPO compensa, e onde ele falha.
+
+**Em resumo**
+
+- O agente propõe a ação; um código determinístico e testado decide o que chega ao hardware.
+- Foram 112 ensaios físicos registrados, incluindo os que falharam.
+- Uma falha vista na bancada foi investigada, reproduzida e resolvida em simulação. Falta o estudo que confirma isso na bancada.
+- Qualquer pessoa refaz a comparação principal com um comando, sem hardware.
 
 Projeto de iniciação tecnológica desenvolvido por Evandro Flausino Araújo na Universidade Federal de Uberlândia (UFU), com apoio do CNPq (PIBITI). Resultados preliminares.
 
@@ -23,7 +32,22 @@ PPO ou PID -> camada de segurança -> rede emulada (atraso/perda) -> serial -> E
      +------------------------------ temperatura (DS18B20) -----------------------------+
 ```
 
-O PC decide a potência uma vez por segundo. Nenhum controlador fala direto com o hardware: todo comando passa antes pela camada de segurança. O ciclo leva um bloco de alumínio a 95, 55 e 72 °C e segura cada patamar por 30 s.
+O PC decide a potência uma vez por segundo.
+
+### Camada de segurança
+
+Nenhum controlador fala direto com o hardware. Todo comando, do PPO ou do PID, passa por regras fixas:
+
+1. valor inválido (`NaN`, infinito ou vazio) vira zero;
+2. a potência fica entre -100 % (resfriar) e +100 % (aquecer);
+3. a potência muda no máximo 25 pontos percentuais por passo de 1 s;
+4. a 98 °C ou mais, o comando é ignorado e o sistema resfria.
+
+Cada intervenção é gravada com o motivo. O ESP32 repete o corte térmico por conta própria e desliga a Peltier após 5 s sem comando.
+
+### Ciclo de um ensaio
+
+O ciclo leva um bloco de alumínio a 95, 55 e 72 °C e segura cada patamar por 30 s.
 
 ## O que quebrou e como foi investigado
 
