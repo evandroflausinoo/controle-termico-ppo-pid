@@ -1,0 +1,64 @@
+# =============================================================================
+# config.yaml  -  FONTE ÚNICA dos parâmetros ajustáveis do projeto pcr_control.
+# Edite aqui (ou crie uma cópia e use --config minha_config.yaml). O arquivo pode ser parcial:
+# o que você apagar volta ao valor padrão do código.
+# =============================================================================
+
+# --- Conjuntos de tolerância chamados pelo nome:  --tolerancias finais  (desnaturação, anelamento, extensão, em °C)
+#     Também dá para passar direto na linha de comando:  --tolerancias 1.0,1.0,2.0
+tolerancias_nomeadas:
+  atuais:   [1.3, 1.5, 1.5]
+  nominais: [1.0, 1.0, 1.2]
+  finais:   [1.0, 1.0, 1.5]    # as dos ensaios e das avaliações
+
+# --- Perfil do protocolo PCR. As tolerâncias abaixo valem quando você NÃO usa --tolerancias
+#     (ou usa --tolerancias perfil). Cada fase tem a sua tolerância, o seu tempo de sustentação (hold) e o seu tempo máximo.
+pcr_profile:
+  temp_estabilizacao: 25.0
+  tolerancia_estabilizacao_c: 2.0
+  tempo_estabilizacao_s: 20          # fase de duração fixa
+
+  temp_desnaturacao: 95.0
+  tolerancia_desnaturacao_c: 1.3
+  tempo_hold_desnaturacao_s: 30
+  tempo_max_desnaturacao_s: 1200
+
+  temp_anelamento: 55.0
+  tolerancia_anelamento_c: 1.5
+  tempo_hold_anelamento_s: 30
+  tempo_max_anelamento_s: 1300
+
+  temp_extensao: 72.0
+  tolerancia_extensao_c: 1.5
+  tempo_hold_extensao_s: 30
+  tempo_max_extensao_s: 1200
+
+# --- Gêmeo digital simples (comando `simular`, PlantaFOPDT). NÃO é o modelo identificado na bancada (esse fica em planta_bancada.py).
+thermal_model:
+  Tamb: 26.19
+  alpha: 0.00245
+  beta_heat: 0.3637
+  beta_cool: 0.0862
+  dt: 1.0
+  noise_std: 0.05
+
+dead_time:
+  L_heat_s: 6.59                     # o código arredonda para passos inteiros (6,59 -> 7)
+  L_cool_s: 13.0
+
+domain_randomization:                # faixa sorteada de alpha quando se usa --randomizar
+  alpha_min: 0.0020
+  alpha_max: 0.0038
+
+# --- Safety shield (valores padrão; o modo continua escolhido por --shield)
+safety_shield:
+  temp_max_absoluta: 98.0            # corte de emergência (°C)
+  u_emergencia: -0.5                 # comando aplicado no corte
+  delta_u_max: 0.25                  # variação máxima de u por passo (slew)
+  margem_previsao: 0.8               # margem do preditor, modo completo (°C)
+
+# --- Rede degradada emulada por software (cenário B). Pode ser trocada por linha de comando: --rede-perda 0.5
+rede_simulada:
+  atraso_min_s: 1.0
+  atraso_max_s: 3.5
+  prob_perda: 0.3
