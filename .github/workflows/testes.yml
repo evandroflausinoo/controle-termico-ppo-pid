@@ -9,3 +9,19 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
       - run: python -m pytest tests -q
+      - name: simulação das 80 plantas (tabela do README)
+        run: |
+          python scripts/simulacao/avaliar_controladores.py saida.json pessimista E 9100 80 ppo:original=modelos/ppo_original.zip ppo:memoria=modelos/ppo_memoria_de_fase.zip pid:PID=0.4,0.006,20
+          python - <<'FIM'
+          import json
+          # concluiu, passou de 600 s no patamar de 55 °C, travou (não concluiu ou passou de 600 s)
+          esperado = {"original": (68, 26, 27), "memoria": (80, 0, 0), "PID": (80, 0, 0)}
+          r = json.load(open("saida.json"))["resultados"]
+          for nome, alvo in esperado.items():
+              x = [e for e in r if e["ctrl"] == nome]
+              lento = [e["dur_an"] > 600 for e in x]
+              obtido = (sum(e["ok"] for e in x), sum(lento), sum(l or not e["ok"] for l, e in zip(lento, x)))
+              print(f"{nome}: {len(x)} plantas, concluiu {obtido[0]}, mais de 600 s {obtido[1]}, travou {obtido[2]}")
+              assert len(x) == 80 and obtido == alvo, f"{nome}: esperado {alvo}, obtido {obtido}"
+          print("igual à tabela do README")
+          FIM

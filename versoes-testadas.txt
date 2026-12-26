@@ -1,0 +1,8 @@
+# Versões em que os testes e a simulação das 80 plantas deram o mesmo resultado (26/12/2026, Linux).
+# Python 3.12 e 3.13: pip install -r versoes-testadas.txt
+# Python 3.11: igual, trocando numpy por 2.4.6
+numpy==2.5.5
+gymnasium==1.4.0
+matplotlib==3.11.2
+pyserial==3.5
+pytest==9.2.0
