@@ -7,8 +7,8 @@ Um agente de aprendizado por reforço (PPO) e um PID controlam a mesma bancada d
 **Em resumo**
 
 - O agente propõe a ação; um código determinístico e testado decide o que chega ao hardware.
-- Foram 112 ensaios físicos registrados, incluindo os que falharam.
-- Uma falha vista na bancada foi investigada, reproduzida e resolvida em simulação. Falta o estudo que confirma isso na bancada.
+- Foram 125 ensaios físicos concluídos até o bloco 15, incluindo os que travaram.
+- Uma falha vista na bancada foi investigada e reproduzida em simulação. O agente retreinado não travou nas 80 plantas simuladas desse cenário; o estudo que testa isso na bancada começou em 26/12/2026.
 - Qualquer pessoa refaz a comparação principal com um comando, sem hardware.
 
 Projeto de iniciação tecnológica desenvolvido por Evandro Flausino Araújo na Universidade Federal de Uberlândia (UFU), com apoio do CNPq (PIBITI). Resultados preliminares.
@@ -43,7 +43,7 @@ Nenhum controlador fala direto com o hardware. Todo comando, do PPO ou do PID, p
 3. a potência muda no máximo 25 pontos percentuais por passo de 1 s;
 4. a 98 °C ou mais, o comando é ignorado e o sistema resfria.
 
-Cada intervenção é gravada com o motivo. O ESP32 repete o corte térmico por conta própria e desliga a Peltier após 5 s sem comando.
+Cada intervenção é gravada com o motivo. O ESP32 repete o corte térmico por conta própria e desliga a Peltier após 5 s sem comando. O corte de 98 °C está no código, mas nunca disparou na bancada: a maior temperatura registrada nos ensaios foi 95,5 °C.
 
 ### Ciclo de um ensaio
 
@@ -63,9 +63,11 @@ O ciclo leva um bloco de alumínio a 95, 55 e 72 °C e segura cada patamar por 3
 | PPO com memória de fase | 80/80 | 0/80 | 982 s |
 | PID | 80/80 | 0/80 | 1056 s |
 
-\* Não concluiu, ou passou mais de 600 s no patamar de 55 °C.
+\* Não concluiu, ou passou mais de 600 s no patamar de 55 °C. No PPO original, o programa imprime 26, que são os que passaram de 600 s. O 27º falhou de outro jeito: esgotou o tempo no patamar de 95 °C.
 
-Na bancada, o modelo novo completou 2 testes funcionais. O estudo de 52 ensaios, com regra de decisão e previsões registradas antes, ainda não começou.
+Esse é o nível "pessimista", em que a falha aparecia. Nos outros dois níveis de planta, o modelo novo também falhou: 4 de 80 e 13 de 80, contra 3 e 9 do original e 1 e 1 do PID.
+
+Na bancada, o modelo novo completou 2 testes funcionais. O estudo de 52 ensaios, com regra de decisão e previsões registradas antes, começou em 26/12/2026. O primeiro ensaio (C131) foi válido; ainda não há conclusão.
 
 ## Decisões de projeto
 
