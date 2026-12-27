@@ -113,7 +113,7 @@ O último comando refaz a tabela acima, sem hardware, em menos de um minuto. A p
 
 ## Uso de IA
 
-O código foi desenvolvido com apoio do assistente Claude, incluindo implementação, testes e análise. A montagem da bancada e os ensaios físicos foram feitos pelo autor.
+Montei a bancada e fiz os ensaios físicos. No código, nos testes e na análise, usei o assistente Claude.
 
 ## Licença
 
