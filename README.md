@@ -11,7 +11,7 @@ Coloquei um agente de aprendizado por reforço (PPO) e um PID para controlar a m
 - Investiguei uma falha que vi na bancada e a reproduzi em simulação. O agente retreinado não travou nas 80 plantas simuladas desse cenário; o estudo que testa isso na bancada começou em 26/12/2026.
 - Qualquer pessoa refaz a comparação principal com um comando, sem hardware.
 
-Sou Evandro Flausino Araújo e desenvolvo este projeto de iniciação tecnológica na Universidade Federal de Uberlândia (UFU), com apoio do CNPq (PIBITI). Os resultados são preliminares.
+Projeto de iniciação tecnológica na Universidade Federal de Uberlândia (UFU), com apoio do CNPq (PIBITI), orientado por Prof. Rafael Pasquini. Os resultados são preliminares.
 
 ![Ilustração do protótipo](docs/figuras/prototipo.png)
 
