@@ -8,10 +8,10 @@ Coloquei um agente de aprendizado por reforço (PPO) e um PID para controlar a m
 
 - O agente propõe a ação; um código determinístico e testado decide o que chega ao hardware.
 - Concluí 125 ensaios físicos nos blocos 1 a 15, incluindo os que travaram. O bloco 16, com 52 ensaios, está em andamento.
-- Investiguei uma falha que vi na bancada e a reproduzi em simulação. O agente retreinado não travou nas 80 plantas simuladas desse cenário; o estudo que testa isso na bancada começou em 26/12/2026.
+- Investiguei uma falha que vi na bancada e a reproduzi em simulação. O agente retreinado concluiu as 80 plantas simuladas desse cenário e não travou a 55 °C em nenhuma; o estudo que testa isso na bancada começou em 26/12/2026.
 - Qualquer pessoa refaz a comparação principal com um comando, sem hardware.
 
-Projeto de iniciação tecnológica na Universidade Federal de Uberlândia (UFU), com apoio do CNPq (PIBITI), orientado por Prof. Rafael Pasquini. Os resultados são preliminares.
+Projeto de iniciação tecnológica na Universidade Federal de Uberlândia (UFU), com apoio do CNPq (PIBITI), orientado pelo Prof. Rafael Pasquini. Os resultados são preliminares.
 
 ![Ilustração do protótipo](docs/figuras/prototipo.png)
 
@@ -65,11 +65,11 @@ O ciclo leva um bloco de alumínio a 95, 55 e 72 °C e segura cada patamar por 3
 
 \* Não concluiu, ou passou mais de 600 s no patamar de 55 °C. No PPO original, o programa imprime 26, que são os que passaram de 600 s. O 27º falhou de outro jeito: esgotou o tempo no patamar de 95 °C.
 
-O critério dessa tabela é mais estreito que o do estudo de bancada em andamento: aqui conto trava no anelamento ou ciclo incompleto; lá também contam extensão acima de 600 s e desnaturação acima de 1000 s. Com o critério da bancada, o PPO com memória de fase teria 1 falha nessas mesmas 80 plantas, em vez de 0.
-
 Esse é o nível "pessimista", em que a falha aparecia. Nos outros dois níveis de planta, o modelo novo também falhou: 4 de 80 e 13 de 80, contra 3 e 9 do original e 1 e 1 do PID.
 
-Na bancada, o modelo novo completou 2 testes funcionais. O estudo de 52 ensaios, com regra de decisão e previsões que registrei antes, está em andamento desde 26/12/2026. Não publico placar parcial; o resultado, com todas as falhas, entra aqui quando os 52 terminarem.
+A tabela só conta trava a 55 °C ou ciclo incompleto. O estudo de bancada em andamento é mais rígido: também conta mais de 600 s a 72 °C e mais de 1000 s a 95 °C. Com essa regra, as falhas do modelo novo nos três níveis passam de 0, 4 e 13 para 1, 6 e 15; as do original e as do PID não mudam. Fiz essa conta à parte: o programa ainda não imprime essa regra.
+
+Na bancada, o modelo novo completou 2 testes funcionais. O estudo de 52 ensaios, com regra de decisão e previsões que registrei antes, está em andamento desde 26/12/2026. Este README não traz placar parcial; o resultado, com todas as falhas, entra aqui quando os 52 terminarem.
 
 ## Decisões de projeto
 
@@ -109,7 +109,7 @@ O último comando refaz a tabela acima, sem hardware, em menos de um minuto. A p
 - Tenho uma bancada, um sensor (mede o bloco, não a amostra) e rede emulada por software. O UDP existe no código, mas não testei na bancada.
 - Só 1 dos 3 treinos com memória de fase passou no critério, e escolhi o modelo entre 15 candidatos.
 - Simulação não prova desempenho na bancada. Não tenho evidência de que o PPO seja mais robusto que um PID bem ajustado.
-- Os PPOs foram treinados só para os patamares de 95, 55 e 72 °C. Em simulação, falharam mais em outras temperaturas; não tenho evidência de que generalizem para outros ciclos.
+- Os PPOs foram treinados só para os patamares de 95, 55 e 72 °C. Em simulações com outras temperaturas, falharam mais que o PID; não tenho evidência de que generalizem para outros ciclos.
 - Os logs brutos não estão aqui: ainda vou definir a publicação dos dados com a universidade.
 
 **Segurança:** o código aciona um elemento que passa de 90 °C. Não rode na bancada sem operador e sem proteção térmica independente.
